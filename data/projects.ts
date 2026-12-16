@@ -49,7 +49,7 @@ export const projects: Project[] = [
     name: "BAMO",
     description: "Zoho-based fan engagement platform that connects bands with their fans.",
     category: "Web Application",
-    technologies: ["Zoho"],
+    technologies: ["Zoho", "Zoho Catalyst", "Vue 3", "Vuetify"],
     contribution:
       "Worked with the client's developer on band dashboards, attendees and events, and built and launched the radio link and fan consent message features.",
     quest: { title: "Build a Fan Engagement Platform" },
