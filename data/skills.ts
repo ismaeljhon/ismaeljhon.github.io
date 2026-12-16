@@ -3,7 +3,7 @@ import type { SkillGroup, SkillBranch } from "@/types/portfolio";
 export const skillGroups: SkillGroup[] = [
   { id: "ecommerce", title: "E-commerce & CMS", skills: ["WordPress", "WooCommerce", "Shopify", "BigCommerce", "Gutenberg", "Elementor", "Divi"] },
   { id: "frontend", title: "Frontend", skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Tailwind CSS"] },
-  { id: "backend", title: "Backend", skills: ["PHP", "Node.js", "NestJS", "MySQL", "PostgreSQL"] },
+  { id: "backend", title: "Backend", skills: ["PHP", "Node.js", "NestJS", "MySQL", "PostgreSQL", "MSSQL"] },
   {
     id: "other",
     title: "Other Experience",
@@ -12,10 +12,12 @@ export const skillGroups: SkillGroup[] = [
       "E-commerce integrations",
       "Payment and checkout customization",
       "API integrations",
+      "Webhooks",
       "Website migrations",
       "Performance optimization",
       "Database optimization",
       "Responsive web development",
+      "AI-assisted development",
     ],
   },
 ];
