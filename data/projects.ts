@@ -25,8 +25,8 @@ const website = (slug: string, name: string, { technologies = ["WordPress"], pre
 const store = (slug: string, name: string, { technologies = ["WordPress", "WooCommerce"], previews, ...rest }: Details = {}): Project => ({
   slug,
   name,
-  description: "E-commerce website.",
-  category: "E-commerce",
+  description: technologies.includes("WooCommerce") ? "WooCommerce website." : "E-commerce website.",
+  category: technologies.includes("WooCommerce") ? "WooCommerce" : "E-commerce",
   technologies,
   previews: previews === null ? undefined : (previews ?? shots(slug)),
   quest: { title: "Develop Custom E-commerce Experiences" },
@@ -68,9 +68,6 @@ export const projects: Project[] = [
     technologies: ["WordPress", "Elementor"],
     contribution: "Maintenance, troubleshooting and site speed optimizations.",
   }),
-  website("auckland-copiers", "Auckland Copiers & Solutions", {
-    contribution: "Kept the platform stable through regular core updates and proactive maintenance, and migrated the website from Cloudways to Crazy Domains hosting.",
-  }),
   website("blonde-ambition", "Blonde Ambition", {
     contribution: "Managed full-stack server maintenance and optimized large-scale file asset handling.",
   }),
@@ -108,10 +105,6 @@ export const projects: Project[] = [
     previews: null,
     contribution: "Created inbound and outbound webhooks for real-time Guesty synchronization, and customized product pages with ACF and Divi for advanced filtering and accommodation displays.",
   }),
-  website("nz-saver", "NZ Saver", {
-    previews: null,
-    contribution: "Developed a custom insurance calculator to improve lead generation and user engagement.",
-  }),
   website("enaybl", "Enaybl", {
     technologies: ["WordPress", "Elementor", "Gravity Forms"],
     previews: null,
@@ -124,40 +117,25 @@ export const projects: Project[] = [
   }),
   website("the-building-agency-nz", "The Building Agency NZ", { previews: null }),
   website("the-building-agency-au", "The Building Agency AU", { previews: null }),
-  website("ruku-blades", "Ruku Blades", {
-    previews: null,
-    contribution: "Performed the technical setup and initial site infrastructure development.",
+  website("hyperlink", "Hyperlink A&L Enterprises", {
+    technologies: ["WordPress", "WooCommerce"],
+    contribution: "Built a custom WordPress theme and WooCommerce catalog for internet plans and computer retail with enquiry-based ordering, a proof-of-payment form that reads payment details from uploaded receipts, checks for duplicates and emails the billing team, and an admin handover guide for the client's team.",
   }),
 
-  // E-commerce
+  // WooCommerce
   store("a1-containers", "A1 Containers", {
     contribution: "Migrated and redesigned the storefront, including full content loading and infrastructure fixes.",
   }),
-  store("contain-boutique", "Contain Boutique", {
-    technologies: ["BigCommerce"],
-    contribution: "Built a custom BigCommerce storefront and carried out the content migrations.",
-  }),
-  store("west-coast-surf-and-street", "West Coast Surf and Street", {
-    technologies: ["BigCommerce"],
-    contribution: "Migrated the store from WooCommerce to BigCommerce, and developed a custom responsive image slider widget for every device size.",
-  }),
-  store("bliss-gifts-and-baskets", "Bliss Gifts & Baskets", {
-    technologies: ["Shopify"],
-    contribution: "Modernizing the storefront through a phased redesign of the homepage, product and collection pages, and developed responsive HTML email marketing templates for customer retention.",
-  }),
   store("award-plastics", "Award Plastics & Displays", {
     contribution: "Wrote Google Sheets functions to turn legacy CSV data into WooCommerce imports, migrated 1,000+ products with their attributes and variations, and built a custom made-to-order pricing calculator (colour, dimensions and file uploads).",
+  }),
+  store("first-aid-northland", "First Aid Northland", {
+    contribution: "Led the website redesign and data migration from a legacy platform, and developed a booking system with participant forms linked to WooCommerce cart and order data.",
   }),
   store("auckland-pea-straw", "Auckland Pea Straw", {
     technologies: ["WordPress", "WooCommerce", "Divi"],
     previews: shots("auckland-pea-straw", { desktop: false }),
     contribution: "Engineered custom checkout upsells to raise average order value, revamped the whole storefront from Divi 4 to Divi 5, and designed custom invoice, packing slip and transactional email layouts.",
-  }),
-  store("first-aid-northland", "First Aid Northland", {
-    contribution: "Led the website redesign and data migration from a legacy platform, and developed a booking system with participant forms linked to WooCommerce cart and order data.",
-  }),
-  store("hyperlink", "Hyperlink A&L Enterprises", {
-    contribution: "Built a custom WordPress theme and WooCommerce catalog for internet plans and computer retail with enquiry-based ordering, a proof-of-payment form that reads payment details from uploaded receipts, checks for duplicates and emails the billing team, and an admin handover guide for the client's team.",
   }),
   store("jess-coate-fitness", "Jess Coate Fitness", {
     contribution: "Handled the technical migration and ongoing maintenance of a high-traffic fitness site, and designed email templates that change based on the products purchased.",
@@ -174,6 +152,17 @@ export const projects: Project[] = [
   store("sovereignty-and-soul", "Sovereignty & Soul", {
     contribution: "Provided ongoing technical support focused on plugin security and performance.",
   }),
+  store("auckland-copiers", "Auckland Copiers & Solutions", {
+    contribution: "Kept the platform stable through regular core updates and proactive maintenance, and migrated the website from Cloudways to Crazy Domains hosting.",
+  }),
+  store("nz-saver", "NZ Saver", {
+    previews: null,
+    contribution: "Developed a custom insurance calculator to improve lead generation and user engagement.",
+  }),
+  store("ruku-blades", "Ruku Blades", {
+    previews: null,
+    contribution: "Performed the technical setup and initial site infrastructure development.",
+  }),
   store("gbc-south", "GBC South", {
     previews: null,
     contribution: "Migrated a high-end brand from Webflow to a custom WooCommerce build.",
@@ -185,6 +174,20 @@ export const projects: Project[] = [
   store("ocean-hunter", "Ocean Hunter", {
     previews: null,
     contribution: "Architected a custom mega menu and complex composite product packaging.",
+  }),
+
+  // E-commerce (Shopify and BigCommerce)
+  store("contain-boutique", "Contain Boutique", {
+    technologies: ["BigCommerce"],
+    contribution: "Built a custom BigCommerce storefront and carried out the content migrations.",
+  }),
+  store("west-coast-surf-and-street", "West Coast Surf and Street", {
+    technologies: ["BigCommerce"],
+    contribution: "Migrated the store from WooCommerce to BigCommerce, and developed a custom responsive image slider widget for every device size.",
+  }),
+  store("bliss-gifts-and-baskets", "Bliss Gifts & Baskets", {
+    technologies: ["Shopify"],
+    contribution: "Modernizing the storefront through a phased redesign of the homepage, product and collection pages, and developed responsive HTML email marketing templates for customer retention.",
   }),
   store("englefield", "Englefield", {
     technologies: ["BigCommerce"],

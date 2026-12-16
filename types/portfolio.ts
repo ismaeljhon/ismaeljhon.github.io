@@ -14,7 +14,7 @@ export interface Profile {
   contact: { email?: string; linkedin?: string; github?: string };
 }
 
-export type ProjectCategory = "Web Application" | "WordPress" | "E-commerce";
+export type ProjectCategory = "Web Application" | "WordPress" | "WooCommerce" | "E-commerce";
 
 export interface Project {
   slug: string;

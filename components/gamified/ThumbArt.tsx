@@ -6,6 +6,7 @@ import { asset } from "@/lib/asset";
 const ART = {
   "Web Application": { Icon: LayoutDashboard, bg: "linear-gradient(135deg,#3b4a8a,#6a7fc4)" },
   WordPress: { Icon: Globe, bg: "linear-gradient(135deg,#2f5f7a,#5f9ab8)" },
+  WooCommerce: { Icon: ShoppingBag, bg: "linear-gradient(135deg,#5b3f7a,#9a7cc0)" },
   "E-commerce": { Icon: ShoppingBag, bg: "linear-gradient(135deg,#7a4f2f,#c08a54)" },
 } as const;
 

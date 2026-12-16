@@ -7,7 +7,8 @@ import type { ProjectCategory } from "@/types/portfolio";
 /** `stack` is the technology tabs shown under the type once it is selected in the archive. */
 export const groups: { id: string; title: string; categories: ProjectCategory[]; stack: string[] }[] = [
   { id: "websites", title: "Websites", categories: ["WordPress"], stack: ["WordPress"] },
-  { id: "ecommerce", title: "E-commerce", categories: ["E-commerce"], stack: ["WooCommerce", "Shopify", "BigCommerce"] },
+  { id: "woocommerce", title: "WooCommerce", categories: ["WooCommerce"], stack: [] },
+  { id: "ecommerce", title: "E-commerce", categories: ["E-commerce"], stack: ["Shopify", "BigCommerce"] },
   { id: "applications", title: "Applications", categories: ["Web Application"], stack: ["Next.js", "NestJS", "Vue.js", "Electron"] },
 ];
 
