@@ -8,6 +8,7 @@ import { DevicePreview } from "@/components/shared/DevicePreview";
 import { projects } from "@/data/projects";
 import { questCategories } from "@/data/game";
 import { ToBeAdded } from "@/components/shared/PlaceholderText";
+import { TechIcon } from "@/components/shared/TechIcon";
 
 export function QuestLog() {
   const [selected, setSelected] = useState(projects[0].slug);
@@ -62,7 +63,12 @@ export function QuestLog() {
           <p className="mt-1 font-semibold">{project.name}</p>
           <p className="text-sm">{project.description}</p>
           <p className="mt-3 font-mono text-[0.7rem] uppercase opacity-70">Skills used</p>
-          <p className="mt-1 flex flex-wrap gap-1">{project.technologies.map((t) => <span key={t} className="border border-navy/40 bg-parch px-1.5 font-mono text-xs">{t}</span>)}</p>
+          <p className="mt-1 flex flex-wrap gap-1">{project.technologies.map((t) => (
+            <span key={t} className="inline-flex items-center gap-1 border border-navy/40 bg-parch px-1.5 font-mono text-xs">
+              <TechIcon name={t} size={12} fallback />
+              {t}
+            </span>
+          ))}</p>
           <p className="mt-3 font-mono text-[0.7rem] uppercase opacity-70">My part</p>
           <p className="text-sm">{project.contribution ?? <ToBeAdded what="contribution" />}</p>
           {project.url && (

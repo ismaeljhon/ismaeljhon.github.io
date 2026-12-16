@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 import { DevicePreview } from "@/components/shared/DevicePreview";
 import { ToBeAdded } from "@/components/shared/PlaceholderText";
+import { TechIcon } from "@/components/shared/TechIcon";
 
 export function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
   return (
@@ -26,7 +27,12 @@ export function ProjectCard({ project, featured }: { project: Project; featured:
           <div>
             <dt className="font-mono text-xs uppercase tracking-wider text-ink-2">Stack</dt>
             <dd className="mt-1 flex flex-wrap gap-1.5">
-              {project.technologies.map((t) => <span key={t} className="border border-ink/25 px-2 py-0.5 font-mono text-xs">{t}</span>)}
+              {project.technologies.map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5 border border-ink/25 px-2 py-0.5 font-mono text-xs">
+                  <TechIcon name={t} size={12} fallback />
+                  {t}
+                </span>
+              ))}
             </dd>
           </div>
         </dl>
